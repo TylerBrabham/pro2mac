@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SWIFT_DIR="$SCRIPT_DIR/swift/Switch2OpenEmuBridge"
+
+if [[ ! -x "$SWIFT_DIR/.build/release/switch2-openemu-bridge" ]]; then
+  echo "[setup] Building Swift BLE virtual-HID bridge..."
+  swift build --package-path "$SWIFT_DIR" -c release
+fi
+
+exec "$SWIFT_DIR/.build/release/switch2-openemu-bridge" "$@"
